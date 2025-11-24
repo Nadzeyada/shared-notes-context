@@ -1,15 +1,20 @@
 import Note from './Note';
 import classes from './NoteList.module.css';
 
-function NotesList() {
-  //const [notes, setNotes] = useState([]);
+function NotesList({notes, formIsVisible, onOpenForm}) {
+  
 
   return (
-      <ul className={classes.notes}>
-        <Note name='Frania' comment='Good job was done!'/>
-        <Note name='Frania' comment='Good job was done!'/>
-        <Note name='Frania' comment='Good job was done!'/>
-      </ul>
+    <>
+      {notes.length ? 
+        (<ul className={classes.notes}>
+          {notes.map(note => <Note name={note.name} comment={note.comment} key={note.id}></Note>)}
+        </ul>
+        ) : (
+          <h2>There is no notes yet.</h2>
+        )}
+      {!formIsVisible && <button type="button" className={classes.button} onClick={()=>onOpenForm(true)}>Add Note</button>}
+    </>
   )
 };
 
