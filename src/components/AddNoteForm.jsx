@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import classes from './AddNoteForm.module.css'
+import { useContext } from 'react';
+import { NotesContext } from '../NotesContext';
 
-function AddNoteForm({onFormSubmit, onCloseForm, noteId}) {
+function AddNoteForm({ onCloseForm }) {
   const [enteredName, setEnteredName] = useState('');
   const [enteredComment, setEnteredComment] = useState('');
+ 
+  const {addNote} = useContext(NotesContext);
 
   function nameChangeHandler(event){
     setEnteredName(event.target.value);
@@ -15,22 +19,18 @@ function AddNoteForm({onFormSubmit, onCloseForm, noteId}) {
 
   function submitHandler(event){
     event.preventDefault();
-    console.log(enteredName);
-    onFormSubmit({
-      id: noteId,
-      name: enteredName,
-      comment: enteredComment
-    });
-    event.target.reset();
+    addNote(enteredName, enteredComment);
+    setEnteredName('');
+    setEnteredComment('');
   }
 
   return (
     <form className={classes.form} onSubmit={submitHandler}>
       <label htmlFor="body">Mentee's name</label>
-      <input id='name' type="text" onChange={nameChangeHandler} required />
+      <input id='name' type="text" onChange={nameChangeHandler} value={enteredName} required />
       
       <label htmlFor="name">Comment</label>
-      <textarea id="body" rows={3} onChange={commentChangeHandler} required></textarea>
+      <textarea id="body" rows={3} onChange={commentChangeHandler} value={enteredComment} required></textarea>
 
       <div className={classes.actions}>
         <button type="button" onClick={()=>onCloseForm(false)}>Cancel</button>

@@ -1,8 +1,10 @@
 import Note from './Note';
 import classes from './NoteList.module.css';
+import { useContext } from 'react';
+import { NotesContext } from '../NotesContext';
 
-function NotesList({notes, formIsVisible, onOpenForm}) {
-  
+function NotesList({formIsVisible, onOpenForm}) {
+  const {notes}=useContext(NotesContext);
 
   return (
     <>
